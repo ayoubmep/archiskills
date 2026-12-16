@@ -1,0 +1,17 @@
+# Manual decisions that the weekly ranker always respects.
+# Edit this file in the pull request when you want to change a pick.
+#
+# pin    keep a repo in an app's picks even if its score drops
+#        { repo = "owner/name", app = "revit", reason = "..." }
+# ban    never list a repo, for any app
+#        { repo = "owner/name", reason = "..." }
+# add    consider a repo the GitHub search did not find
+#        { repo = "owner/name" }
+# allow  install a repo despite a safety-scan flag, after you read the code
+#        { repo = "owner/name", commit = "full sha you reviewed", reason = "..." }
+#        The allow only covers that commit: a new commit is scanned again.
+
+pin = []
+ban = []
+add = []
+allow = []

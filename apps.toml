@@ -1,0 +1,287 @@
+# The apps the catalogue covers: the 28 apps OmniBridge connects to.
+#
+# match      regex (case-insensitive) that says a skill is about this app,
+#            tested on the skill's name, description and folder path
+# search     GitHub repository searches used to find candidates
+# windows_registry  regex on the DisplayName of installed programs
+# windows_paths     globs; %VAR% is expanded; one hit means installed
+# mac_paths         globs; ~ is expanded
+#
+# Adding an app is one more [[app]] block. Nothing else changes.
+
+[discovery]
+# Extra searches for packs that cover several apps at once.
+extra_queries = [
+  "AEC agent skills",
+  "BIM agent skills",
+  "CAD agent skills",
+  "architecture claude skills",
+]
+min_stars = 3            # below this a repo is not considered
+max_age_days = 540       # no push for longer than this: dropped
+max_repo_mb = 150        # bigger repos are not downloaded
+inspect_per_app = 15     # best candidates per app that get downloaded
+picks_per_app = 3        # skill repos kept per app in the catalogue
+min_score = 25           # a pick needs at least this score (0-100)
+incumbent_bonus = 3      # points for staying, so the list does not flip-flop weekly
+weak_match_factor = 0.6  # score multiplier when the app is only named in skill descriptions
+pack_floor = 0.6         # multiplier for a pack where almost none of the skills are about the app
+                         # (rises to 1 when half or more of the repo's skills are about it)
+
+[weights]                # they add up to 1; see README "How skills are ranked"
+popularity = 0.35        # stars, on a log scale
+momentum = 0.25          # stars in the last 30 days, or stars per month of age
+freshness = 0.20         # last push, halving every 180 days
+feedback = 0.20          # forks per star, contributors
+
+[[app]]
+id = "revit"
+name = "Revit"
+match = '\brevit\b'
+search = ["revit skill", "revit skills"]
+windows_registry = '^(Autodesk )?Revit 20\d\d'
+windows_paths = ["C:/Program Files/Autodesk/Revit 20*/Revit.exe"]
+mac_paths = []
+
+[[app]]
+id = "autocad"
+name = "AutoCAD"
+match = '\bautocad\b|\bautolisp\b'
+search = ["autocad skill", "autocad skills"]
+windows_registry = '^AutoCAD( [A-Za-z0-9 ]+)? 20\d\d'
+windows_paths = ["C:/Program Files/Autodesk/AutoCAD 20*/acad.exe"]
+mac_paths = ["/Applications/Autodesk/AutoCAD 20*"]
+
+[[app]]
+id = "archicad"
+name = "Archicad"
+match = '\barchicad\b|\bgdl\b'
+search = ["archicad skill", "archicad skills"]
+windows_registry = '^(GRAPHISOFT )?Archicad \d\d'
+windows_paths = ["C:/Program Files/Graphisoft/Archicad *"]
+mac_paths = ["/Applications/GRAPHISOFT/Archicad *"]
+
+[[app]]
+id = "blender"
+name = "Blender"
+match = '\bblender\b|\bbpy\b'
+search = ["blender skill", "blender skills"]
+windows_registry = '^Blender'
+windows_paths = ["C:/Program Files/Blender Foundation/Blender*/blender.exe", "C:/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe"]
+mac_paths = ["/Applications/Blender.app"]
+
+[[app]]
+id = "rhino"
+name = "Rhino"
+match = '\brhino\b|\bgrasshopper\b|\brhinocommon\b'
+search = ["rhino skill", "grasshopper skill"]
+windows_registry = '^Rhino \d'
+windows_paths = ["C:/Program Files/Rhino */System/Rhino.exe"]
+mac_paths = ["/Applications/Rhino *.app", "/Applications/Rhinoceros.app"]
+
+[[app]]
+id = "sketchup"
+name = "SketchUp"
+match = '\bsketch ?up\b'
+search = ["sketchup skill", "sketchup skills"]
+windows_registry = '^SketchUp 20\d\d'
+windows_paths = ["C:/Program Files/SketchUp/SketchUp 20*"]
+mac_paths = ["/Applications/SketchUp 20*"]
+
+[[app]]
+id = "solidworks"
+name = "SOLIDWORKS"
+match = '\bsolid ?works\b'
+search = ["solidworks skill", "solidworks skills"]
+windows_registry = '^SOLIDWORKS 20\d\d'
+windows_paths = ["C:/Program Files/SOLIDWORKS Corp/SOLIDWORKS/SLDWORKS.exe"]
+mac_paths = []
+
+[[app]]
+id = "3dsmax"
+name = "3ds Max"
+match = '\b3ds ?max\b|\bmaxscript\b'
+search = ["3ds max skill", "maxscript skill"]
+windows_registry = '^Autodesk 3ds Max 20\d\d'
+windows_paths = ["C:/Program Files/Autodesk/3ds Max 20*/3dsmax.exe"]
+mac_paths = []
+
+[[app]]
+id = "freecad"
+name = "FreeCAD"
+match = '\bfreecad\b'
+search = ["freecad skill", "freecad skills"]
+windows_registry = '^FreeCAD'
+windows_paths = ["C:/Program Files/FreeCAD*/bin/FreeCAD.exe", "%LOCALAPPDATA%/Programs/FreeCAD*/bin/FreeCAD.exe"]
+mac_paths = ["/Applications/FreeCAD.app"]
+
+[[app]]
+id = "maya"
+name = "Maya"
+match = '\bautodesk maya\b|\bmaya\b'
+search = ["maya skill", "autodesk maya skill"]
+windows_registry = '^Autodesk Maya 20\d\d'
+windows_paths = ["C:/Program Files/Autodesk/Maya20*/bin/maya.exe"]
+mac_paths = ["/Applications/Autodesk/maya20*"]
+
+[[app]]
+id = "fusion"
+name = "Fusion"
+match = '\bfusion ?360\b|\bautodesk fusion\b'
+search = ["fusion 360 skill", "autodesk fusion skill"]
+windows_registry = '^Autodesk Fusion'
+windows_paths = ["%LOCALAPPDATA%/Autodesk/webdeploy/production/*/Fusion360.exe"]
+mac_paths = ["/Applications/Autodesk Fusion.app", "~/Applications/Autodesk Fusion.app"]
+
+[[app]]
+id = "c4d"
+name = "Cinema 4D"
+match = '\bcinema ?4d\b|\bc4d\b'
+search = ["cinema 4d skill", "c4d skill"]
+windows_registry = '^(Maxon )?Cinema 4D'
+windows_paths = ["C:/Program Files/Maxon Cinema 4D 20*/Cinema 4D.exe", "C:/Program Files/Maxon/Cinema 4D 20*/Cinema 4D.exe"]
+mac_paths = ["/Applications/Maxon Cinema 4D 20*"]
+
+[[app]]
+id = "houdini"
+name = "Houdini"
+match = '\bhoudini\b'
+search = ["houdini skill", "houdini skills"]
+windows_registry = '^Houdini'
+windows_paths = ["C:/Program Files/Side Effects Software/Houdini *"]
+mac_paths = ["/Applications/Houdini/Houdini*"]
+
+[[app]]
+id = "qgis"
+name = "QGIS"
+match = '\bqgis\b|\bpyqgis\b'
+search = ["qgis skill", "qgis skills"]
+windows_registry = '^QGIS'
+windows_paths = ["C:/Program Files/QGIS *"]
+mac_paths = ["/Applications/QGIS*.app"]
+
+[[app]]
+id = "unreal"
+name = "Unreal Engine"
+match = '\bunreal\b'
+search = ["unreal engine skill", "unreal skills"]
+windows_registry = '^Unreal Engine'
+windows_paths = ["C:/Program Files/Epic Games/UE_5*"]
+mac_paths = ["/Users/Shared/Epic Games/UE_5*"]
+
+[[app]]
+id = "bricscad"
+name = "BricsCAD"
+match = '\bbricscad\b'
+search = ["bricscad skill"]
+windows_registry = '^BricsCAD'
+windows_paths = ["C:/Program Files/Bricsys/BricsCAD V*"]
+mac_paths = ["/Applications/BricsCAD V*.app"]
+
+[[app]]
+id = "zwcad"
+name = "ZWCAD"
+match = '\bzwcad\b'
+search = ["zwcad skill"]
+windows_registry = '^ZWCAD'
+windows_paths = ["C:/Program Files/ZWSOFT/ZWCAD 20*"]
+mac_paths = []
+
+[[app]]
+id = "gstarcad"
+name = "GstarCAD"
+match = '\bgstarcad\b'
+search = ["gstarcad skill"]
+windows_registry = '^GstarCAD'
+windows_paths = ["C:/Program Files/Gstarsoft/GstarCAD*"]
+mac_paths = []
+
+[[app]]
+id = "nanocad"
+name = "nanoCAD"
+match = '\bnanocad\b'
+search = ["nanocad skill"]
+windows_registry = '^nanoCAD'
+windows_paths = ["C:/Program Files/Nanosoft/nanoCAD*"]
+mac_paths = []
+
+[[app]]
+id = "navisworks"
+name = "Navisworks"
+match = '\bnavisworks\b'
+search = ["navisworks skill"]
+windows_registry = '^Autodesk Navisworks'
+windows_paths = ["C:/Program Files/Autodesk/Navisworks *"]
+mac_paths = []
+
+[[app]]
+id = "inventor"
+name = "Inventor"
+match = '\bautodesk inventor\b|\binventor\b'
+search = ["autodesk inventor skill", "inventor api skill"]
+windows_registry = '^Autodesk Inventor'
+windows_paths = ["C:/Program Files/Autodesk/Inventor 20*"]
+mac_paths = []
+
+[[app]]
+id = "catia"
+name = "CATIA"
+match = '\bcatia\b|\b3dexperience\b'
+search = ["catia skill"]
+windows_registry = '^(CATIA|3DEXPERIENCE)'
+windows_paths = ["C:/Program Files/Dassault Systemes/B*/win_b64/code/bin/CNEXT.exe"]
+mac_paths = []
+
+[[app]]
+id = "solidedge"
+name = "Solid Edge"
+match = '\bsolid ?edge\b'
+search = ["solid edge skill"]
+windows_registry = '^Solid Edge 20\d\d'
+windows_paths = ["C:/Program Files/Siemens/Solid Edge 20*"]
+mac_paths = []
+
+[[app]]
+id = "microstation"
+name = "MicroStation"
+match = '\bmicrostation\b'
+search = ["microstation skill"]
+windows_registry = '^MicroStation'
+windows_paths = ["C:/Program Files/Bentley/MicroStation*"]
+mac_paths = []
+
+[[app]]
+id = "etabs"
+name = "ETABS"
+match = '\betabs\b'
+search = ["etabs skill"]
+windows_registry = '^ETABS'
+windows_paths = ["C:/Program Files/Computers and Structures/ETABS *"]
+mac_paths = []
+
+[[app]]
+id = "sap2000"
+name = "SAP2000"
+match = '\bsap ?2000\b'
+search = ["sap2000 skill"]
+windows_registry = '^SAP2000'
+windows_paths = ["C:/Program Files/Computers and Structures/SAP2000 *"]
+mac_paths = []
+
+[[app]]
+id = "robot"
+name = "Robot Structural Analysis"
+match = '\brobot structural\b'
+search = ["robot structural analysis skill"]
+windows_registry = '^Autodesk Robot Structural Analysis'
+windows_paths = ["C:/Program Files/Autodesk/Robot Structural Analysis Professional 20*"]
+mac_paths = []
+
+[[app]]
+id = "tekla"
+name = "Tekla Structures"
+match = '\btekla\b'
+search = ["tekla skill", "tekla structures skill"]
+windows_registry = '^Tekla Structures'
+windows_paths = ["C:/Program Files/Tekla Structures/*"]
+mac_paths = []
