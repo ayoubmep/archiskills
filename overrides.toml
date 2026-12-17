@@ -10,8 +10,14 @@
 # allow  install a repo despite a safety-scan flag, after you read the code
 #        { repo = "owner/name", commit = "full sha you reviewed", reason = "..." }
 #        The allow only covers that commit: a new commit is scanned again.
+# bundle install the skills a repo keeps under skills/<app>/ for that app, always, next to
+#        the best pick. They are marked "bundled" and never ranked against the others.
+#        { repo = "owner/name", app = "revit", reason = "..." }
 
 pin = []
 ban = []
 add = []
 allow = []
+bundle = [
+  { repo = "ayoubmep/archiskills", app = "revit", reason = "CityKit: four Revit skills by the ArchiSkills author" },
+]

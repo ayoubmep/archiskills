@@ -161,7 +161,13 @@ class Config(unittest.TestCase):
 
     def test_overrides_file(self):
         over = tomllib.loads((ROOT / "overrides.toml").read_text(encoding="utf-8"))
-        self.assertEqual(set(over), {"pin", "ban", "add", "allow"})
+        self.assertEqual(set(over), {"pin", "ban", "add", "allow", "bundle"})
+        for b in over["bundle"]:
+            self.assertEqual(set(b) - {"reason"}, {"repo", "app"})
+
+    def test_bundle_takes_only_its_app_folder(self):
+        skills = [{"path": p} for p in ("skills/revit/b", "skills/revit/a", "skills/revitx/c", "skills/blender/d", "revit/e", "")]
+        self.assertEqual([s["path"] for s in rank.bundle_skills(skills, "revit")], ["skills/revit/a", "skills/revit/b"])
 
 
 class Signature(unittest.TestCase):

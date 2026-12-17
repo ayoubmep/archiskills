@@ -220,8 +220,9 @@ foreach ($prop in $cat.apps.PSObject.Properties) {
     $where = Test-AppInstalled $app.detect $programs
     if (-not $where) { continue }
     Say ("  {0,-14} {1}" -f $app.name, $where) Green
-    $picks = @($app.picks | Where-Object { $_.install })
+    $picks = @($app.picks | Where-Object { $_.install -and -not $_.bundled })
     if (-not $All) { $picks = @($picks | Select-Object -First 1) }
+    $picks = @($picks) + @($app.picks | Where-Object { $_.install -and $_.bundled })
     foreach ($p in $picks) { [void]$plan.Add([pscustomobject]@{ app = $appId; appName = $app.name; pick = $p }) }
     foreach ($p in @($app.picks | Where-Object { -not $_.install })) {
         Say ("      not installed: {0} ({1})" -f $p.repo, ($p.why -join "; ")) DarkGray
@@ -245,7 +246,11 @@ $total = 0
 foreach ($item in $plan) {
     $p = $item.pick
     $n = @($p.skills).Count; $total += $n
-    Say ("  {0}: {1} skill(s) from {2}  ({3}, {4} stars, updated {5}, score {6})" -f $item.appName, $n, $p.repo, $p.licence, $p.stars, $p.pushed, "$($p.score)") Cyan
+    if ($p.bundled) {
+        Say ("  {0}: {1} skill(s) from {2}  (bundled with ArchiSkills, {3}, updated {4})" -f $item.appName, $n, $p.repo, $p.licence, $p.pushed) Cyan
+    } else {
+        Say ("  {0}: {1} skill(s) from {2}  ({3}, {4} stars, updated {5}, score {6})" -f $item.appName, $n, $p.repo, $p.licence, $p.stars, $p.pushed, "$($p.score)") Cyan
+    }
     $names = @($p.skills | ForEach-Object { $_.name })
     $show = ($names | Select-Object -First 8) -join ", "
     if ($names.Count -gt 8) { $show += " and $($names.Count - 8) more" }

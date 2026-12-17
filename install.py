@@ -145,8 +145,9 @@ def main():
         if not hits:
             continue
         say("  %-14s %s" % (app["name"], hits[0]))
-        picks = [p for p in app["picks"] if p["install"]]
-        for p in (picks if args.all else picks[:1]):
+        picks = [p for p in app["picks"] if p["install"] and not p.get("bundled")]
+        picks = (picks if args.all else picks[:1]) + [p for p in app["picks"] if p["install"] and p.get("bundled")]
+        for p in picks:
             plan.append((aid, app["name"], p))
     if not plan:
         return say("  none of the apps in the catalogue were found.")
@@ -167,8 +168,12 @@ def main():
     for aid, name, p in plan:
         total += len(p["skills"])
         names = [s["name"] for s in p["skills"]]
-        say("  %s: %d skill(s) from %s  (%s, %d stars, updated %s, score %s)" % (
-            name, len(names), p["repo"], p["licence"], p["stars"], p["pushed"], p["score"]))
+        if p.get("bundled"):
+            say("  %s: %d skill(s) from %s  (bundled with ArchiSkills, %s, updated %s)" % (
+                name, len(names), p["repo"], p["licence"], p["pushed"]))
+        else:
+            say("  %s: %d skill(s) from %s  (%s, %d stars, updated %s, score %s)" % (
+                name, len(names), p["repo"], p["licence"], p["stars"], p["pushed"], p["score"]))
         say("      " + ", ".join(names[:8]) + (" and %d more" % (len(names) - 8) if len(names) > 8 else ""))
     say("\n%d skill(s) for %d agent(s). Each comes from its author's repo at a pinned commit." % (total, len(agents)))
     if args.list or not ask("Install them? [Y/n] ", True, args):

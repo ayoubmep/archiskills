@@ -41,6 +41,19 @@ Claude Desktop adds skills from its settings, not from a folder: the Windows ins
 
 **This week's picks: [CATALOG.md](CATALOG.md)**
 
+## Bundled: CityKit for Revit
+
+Four Revit skills ship with ArchiSkills itself, in [skills/revit](skills/revit). They are made by the author of this repo, so they are not ranked: when Revit is found, they are installed next to the best Revit pick. They go through the same safety scan as every other skill.
+
+| Skill | What it does |
+|---|---|
+| `revit-site-from-maps` | models a real place from OpenStreetMap and elevation data: Toposolid, streets and stairs, rivers, sea, trees, surrounding massing |
+| `revit-structure-builder` | bearing walls, slabs and storeys for every building of the site, or grids, columns, beams and footings for one building |
+| `revit-architecture-builder` | doors, windows, arches, roofs, details and landmarks, in regional styles |
+| `revit-materials-render` | regional palettes, real sun, cameras, stills, orbit frames and FBX export |
+
+The skills drive CityKit, a Python library that runs inside Revit. Each skill carries a copy in `scripts/citykit` and installs it to `%USERPROFILE%\CityKit` the first time. You need Revit 2022 to 2026 and a connector that runs Python in Revit, such as [OmniBridge](https://github.com/ayoubmep/omnibridge-mcp), pyRevit or RevitPythonShell. Detail levels 1 to 3 work with that alone. Picking the site on a map, and the photo references used by detail levels 4 and 5, need the CityKit Connector, which is not published yet. Map data © OpenStreetMap contributors (ODbL); terrain tiles from Mapzen and AWS Open Data.
+
 ## How skills are ranked
 
 Every Monday a GitHub Action searches GitHub for skill repos for each app, downloads the best candidates, finds their `SKILL.md` files and scores each repo from 0 to 100:
@@ -68,7 +81,7 @@ Agent skills can include scripts that your agent runs on your computer, so:
 
 ## Credit
 
-Every skill belongs to its author and keeps its own licence. This repo stores no copy of anyone's skill: the installer downloads it from the author's repo. If you like a skill, star the author's repo.
+Every skill belongs to its author and keeps its own licence. This repo stores no copy of anyone else's skill: the installer downloads it from the author's repo. If you like a skill, star the author's repo.
 
 ## For skill authors
 
@@ -83,8 +96,8 @@ python3 -m unittest discover -s tests
 
 Set `GITHUB_TOKEN` for the full measurements (contributors, recent stars, issues). Without it the ranker uses stars per month of age instead of recent stars.
 
-Manual decisions (pin, ban, add, allow after review) go in [overrides.toml](overrides.toml).
+Manual decisions (pin, ban, add, allow after review, bundle) go in [overrides.toml](overrides.toml).
 
 ## Licence
 
-The catalogue and tools are MIT. Each skill is under its own author's licence.
+The catalogue, the tools and the bundled CityKit skills are MIT. Each other skill is under its own author's licence.

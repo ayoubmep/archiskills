@@ -326,6 +326,12 @@ def scan(files: dict[str, bytes]) -> tuple[list[str], list[str]]:
     return sorted(flags), sorted(notes)
 
 
+def bundle_skills(skills: list, app_id: str) -> list:
+    """The skills a bundled repo ships for one app: its folders under skills/<app>/."""
+    prefix = "skills/%s/" % app_id
+    return sorted((s for s in skills if s["path"].startswith(prefix)), key=lambda s: s["path"])
+
+
 def score(m: dict, w: dict, now: dt.datetime) -> tuple[float, dict]:
     stars, forks = m["stars"], m["forks"]
     age_days = max(1, (now - parse_time(m["created"])).days)
@@ -376,6 +382,9 @@ def run(args) -> int:
     banned = {b["repo"].lower(): b.get("reason", "") for b in over.get("ban", [])}
     pins = {(p["app"], p["repo"].lower()) for p in over.get("pin", [])}
     allows = {(x["repo"].lower(), x.get("commit", "")) for x in over.get("allow", [])}
+    # skills that ship with ArchiSkills: listed next to the picks, never ranked against them
+    bundles = {(b["app"], b["repo"].lower()) for b in over.get("bundle", [])}
+    bundled_repos = {r for _, r in bundles}
 
     gh = GitHub(os.environ.get("GITHUB_TOKEN") or None, Path(args.cache))
     full = gh.token is not None
@@ -405,7 +414,7 @@ def run(args) -> int:
     if not args.apps:
         for q in disc["extra_queries"]:
             take(gh.search(q), "*")
-    for extra in over.get("add", []):
+    for extra in over.get("add", []) + over.get("bundle", []):
         try:
             it, _ = gh.json("%s/repos/%s" % (API, extra["repo"]))
             repos[it["full_name"].lower()] = it
@@ -434,6 +443,7 @@ def run(args) -> int:
         mine.sort(key=lambda k: -meta[k]["prescore"])
         inspect.update(mine[: disc["inspect_per_app"]])
     inspect.update(k for (app_id, k) in pins if k in meta)
+    inspect.update(k for k in bundled_repos if k in meta)
     log("inspecting:", len(inspect))
 
     # 3. download, find skills, scan, measure
@@ -490,8 +500,17 @@ def run(args) -> int:
         others = [o for o in cfg["app"] if o["id"] != a["id"]]
         for o in others:
             o.setdefault("rx", re.compile(o["match"], re.I))
-        cands = []
+        cands, bundled = [], []
         for key, m in inspected.items():
+            if key in bundled_repos:
+                skills = bundle_skills(m["skills"], a["id"])
+                if (a["id"], key) in bundles and skills:
+                    flags = sorted({f for s in skills for f in s["flags"]})
+                    install = licence_ok(m["licence"]) and (not flags or (key, m["commit"]) in allows)
+                    why = [] if install else ["safety scan flagged it or no open licence: not installed until reviewed"]
+                    bundled.append({"key": key, "final": m["score"], "relevance": 1.0, "pinned": False, "install": install,
+                                    "flags": flags, "why": why, "skills": skills, "m": m, "bundled": True})
+                continue
             # a repo about this app only (not a multi-app pack) gives it all its unclaimed skills
             repo_about = about(m, a) and not any(about(m, o) for o in others)
             # skills that name the app; a repo about this app alone with no such skill gives all of them
@@ -530,6 +549,7 @@ def run(args) -> int:
         for c in cands:
             if c not in picks:
                 below.setdefault(c["key"], "score %.1f, below the picks for %s" % (c["final"], a["name"]))
+        picks += bundled
         picked.update(c["key"] for c in picks)
         if not picks:
             continue
@@ -547,6 +567,7 @@ def run(args) -> int:
                 "install": c["install"], "flags": c["flags"], "why": c["why"],
                 "notes": sorted({n for s in c["skills"] for n in s["notes"]}),
                 "skills": [{k: s[k] for k in ("name", "path", "description", "hash", "files", "bytes")} for s in c["skills"]],
+                **({"bundled": True} if c.get("bundled") else {}),
             } for i, c in enumerate(picks)],
         }
 
@@ -585,6 +606,9 @@ def catalog_md(cat: dict) -> str:
              "Ranked automatically from GitHub on %s: stars, recent stars, last update and forks. "
              "Not tested by hand. Each skill is pinned to the commit shown and installed from its author's repo."
              % cat["generated"], ""]
+    if any(p.get("bundled") for a in cat["apps"].values() for p in a["picks"]):
+        lines += ["Rows marked **bundled** ship with ArchiSkills itself, made by its author. They are installed "
+                  "next to the best pick and are not ranked.", ""]
     for aid, a in sorted(cat["apps"].items(), key=lambda kv: kv[1]["name"].lower()):
         lines += ["## %s" % a["name"], "",
                   "| # | Skill repo | By | Skills | Licence | Stars | Updated | Score |",
@@ -596,8 +620,9 @@ def catalog_md(cat: dict) -> str:
             lic = p["licence"] or "none"
             if not p["install"]:
                 lic += " (link only)"
-            lines.append("| %d | [%s](%s) | [@%s](https://github.com/%s) | %s | %s | %d | %s | %.0f |" % (
-                p["rank"], p["repo"], p["url"], p["author"], p["author"], names, lic, p["stars"], p["pushed"], p["score"]))
+            rank, score_ = ("+", "bundled") if p.get("bundled") else (str(p["rank"]), "%.0f" % p["score"])
+            lines.append("| %s | [%s](%s) | [@%s](https://github.com/%s) | %s | %s | %d | %s | %s |" % (
+                rank, p["repo"], p["url"], p["author"], p["author"], names, lic, p["stars"], p["pushed"], score_))
         lines.append("")
     return "\n".join(lines)
 
