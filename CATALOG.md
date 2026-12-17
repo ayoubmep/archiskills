@@ -2,6 +2,8 @@
 
 Ranked automatically from GitHub on 2026-12-16: stars, recent stars, last update and forks. Not tested by hand. Each skill is pinned to the commit shown and installed from its author's repo.
 
+Rows marked **bundled** ship with ArchiSkills itself, made by its author. They are installed next to the best pick and are not ranked.
+
 ## 3ds Max
 
 | # | Skill repo | By | Skills | Licence | Stars | Updated | Score |
@@ -107,6 +109,7 @@ Ranked automatically from GitHub on 2026-12-16: stars, recent stars, last update
 | 1 | [Nice3point/revit-skills](https://github.com/Nice3point/revit-skills) | [@Nice3point](https://github.com/Nice3point) | `revit-api-option-handlers`, `revit-code-style`, `revit-element-and-parameter-access`, `revit-element-collector`, `revit-extensible-storage`, `revit-failure-handling` and 21 more | MIT | 28 | 2026-10-29 | 54 |
 | 2 | [NovaShang/BimDown](https://github.com/NovaShang/BimDown) | [@NovaShang](https://github.com/NovaShang) | `bimdown`, `bimdown-zh` | MIT | 20 | 2026-12-12 | 54 |
 | 3 | [hamzaabduljabbar/autoConst-cutsheet-to-family](https://github.com/hamzaabduljabbar/autoConst-cutsheet-to-family) | [@hamzaabduljabbar](https://github.com/hamzaabduljabbar) | `cutsheet-to-family` | NOASSERTION (link only) | 17 | 2026-10-20 | 53 |
+| + | [ayoubmep/archiskills](https://github.com/ayoubmep/archiskills) | [@ayoubmep](https://github.com/ayoubmep) | `revit-architecture-builder`, `revit-materials-render`, `revit-site-from-maps`, `revit-structure-builder` | MIT | 0 | 2026-12-17 | bundled |
 
 ## Rhino
 

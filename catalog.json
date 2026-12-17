@@ -365,6 +365,73 @@
        "bytes": 830828
       }
      ]
+    },
+    {
+     "rank": 4,
+     "repo": "ayoubmep/archiskills",
+     "url": "https://github.com/ayoubmep/archiskills",
+     "author": "ayoubmep",
+     "description": "",
+     "stars": 0,
+     "forks": 0,
+     "created": "2026-12-17",
+     "pushed": "2026-12-17",
+     "licence": "MIT",
+     "commit": "f1d259d3aceb9f3b70349367e0963ad4d8f0fcf9",
+     "signals": {
+      "stars_30d": null,
+      "contributors": null,
+      "user_issues": null,
+      "user_issues_closed": null
+     },
+     "score": 26.0,
+     "parts": {
+      "popularity": 0.0,
+      "momentum": 0.0,
+      "freshness": 1.0,
+      "feedback": 0.3,
+      "relevance": 1.0
+     },
+     "pinned": false,
+     "install": true,
+     "flags": [],
+     "why": [],
+     "notes": [],
+     "skills": [
+      {
+       "name": "revit-architecture-builder",
+       "path": "skills/revit/revit-architecture-builder",
+       "description": "Add the architectural design to a Revit city or building made with CityKit. This covers doors, windows and arches (horseshoe, round, pointed) cut into the real walls, plus door leaves, frames, iron grilles, shutters, sills, entrance steps, painted plinths and flower pots. It also adds tile and green-tile roofs, domes, rooftop cabins and tanks, merlons, arches over alleys, and landmarks such as min",
+       "hash": "9a7415ff21652addf0519fa980e28a55b583d83abe91c878c1ac33fecc23f268",
+       "files": 25,
+       "bytes": 479292
+      },
+      {
+       "name": "revit-materials-render",
+       "path": "skills/revit/revit-materials-render",
+       "description": "Finish a Revit model as visuals. One call recolours every CityKit material with a regional palette (lime-wash blues, ochre pisé, terracotta, cobbles, foliage) using tinted Autodesk textures, with an animated reveal for reels. It sets the real sun for the site (golden hour, sunset or any time), auto-composes cameras (9:16 reel, 16:9 film, drone, eye-level alley, landmark), exports PNG stills and or",
+       "hash": "28e307d3df5b7854c947386e1fd15b890ee7cdc2a22728dd938709fd26b174a9",
+       "files": 25,
+       "bytes": 474448
+      },
+      {
+       "name": "revit-site-from-maps",
+       "path": "skills/revit/revit-site-from-maps",
+       "description": "Model any real place in Revit from live map data. Real elevation becomes a native Toposolid; OpenStreetMap adds streets and stepped alleys, rivers, parks, plazas, trees and surrounding city massing, all at true coordinates. Use for any request to model a city, town, village, medina, neighbourhood, site, terrain, topography or urban context in Revit, including \"from Google Maps/OpenStreetMap\", \"mod",
+       "hash": "411d1e8fccd380e94cdb25c7e3061bfd2a20cf5d29e764ad3bb5a6143aec5870",
+       "files": 25,
+       "bytes": 483649
+      },
+      {
+       "name": "revit-structure-builder",
+       "path": "skills/revit/revit-structure-builder",
+       "description": "Build the structural model in Revit. For a whole city mapped by revit-site-from-maps, every building gets native structural bearing walls, floor and roof slabs, storeys and slope-aware heights. For a single building, a short spec produces grids, levels, columns, beams, slabs, shear walls and pad footings. Use when the user asks for the structure, structural system, carcass, gros œuvre, ossature, m",
+       "hash": "bfe460cde221147534f104e01fa770760259efb2e3f7ceafd202666f91f2574b",
+       "files": 25,
+       "bytes": 472414
+      }
+     ],
+     "bundled": true
     }
    ]
   },
