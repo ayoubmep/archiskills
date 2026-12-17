@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
-UA = "cad-skills-ranker (+https://github.com/ayoubmep/cad-skills)"
+UA = "archiskills-ranker (+https://github.com/ayoubmep/archiskills)"
 
 # Same skip rules as the installer: change both together.
 SKIP_PARTS = {".git", "__pycache__", "__pypackages__"}
@@ -482,7 +482,7 @@ def run(args) -> int:
 
     # 4. assign skills to apps and pick
     catalog = {"version": 1, "generated": now.date().isoformat(),
-               "source": "https://github.com/ayoubmep/cad-skills",
+               "source": "https://github.com/ayoubmep/archiskills",
                "scoring": {"weights": weights, "full_metrics": full}, "apps": {}}
     below, picked = {}, set()
     prev_picks = {aid: [p["repo"].lower() for p in a.get("picks", [])] for aid, a in prev.get("apps", {}).items()}

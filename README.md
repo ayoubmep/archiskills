@@ -1,4 +1,4 @@
-# cad-skills
+# ArchiSkills
 
 The best free, open-source agent skills for your CAD and BIM apps, picked from GitHub every week and installed in one command, only for the apps you actually have.
 
@@ -7,13 +7,13 @@ Skills are ready-made instructions that teach an AI agent (Claude Code, Cherry S
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ayoubmep/cad-skills/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.ps1 | iex
 ```
 
 **macOS / Linux**:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ayoubmep/cad-skills/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.sh | sh
 ```
 
 ## What it does
@@ -37,7 +37,7 @@ On Windows it then offers a weekly check: every Monday a window shows the new pi
 | `-Yes` / `--yes` | do not ask |
 | `-DryRun` / `--dry-run` | download and check everything, change nothing |
 
-Claude Desktop adds skills from its settings, not from a folder: the Windows installer leaves a zip per skill in `%USERPROFILE%\.cad-skills\claude-desktop` to upload there.
+Claude Desktop adds skills from its settings, not from a folder: the Windows installer leaves a zip per skill in `%USERPROFILE%\.archiskills\claude-desktop` to upload there.
 
 **This week's picks: [CATALOG.md](CATALOG.md)**
 

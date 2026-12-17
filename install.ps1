@@ -13,7 +13,7 @@
   Only folders it installed itself are ever replaced or removed.
 
 .EXAMPLE
-  irm https://raw.githubusercontent.com/ayoubmep/cad-skills/main/install.ps1 | iex
+  irm https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.ps1 | iex
 .EXAMPLE
   .\install.ps1 -All            # every pick for each app, not only the #1
 .EXAMPLE
@@ -23,7 +23,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Catalog = "https://raw.githubusercontent.com/ayoubmep/cad-skills/main/catalog.json",
+    [string]$Catalog = "https://raw.githubusercontent.com/ayoubmep/archiskills/main/catalog.json",
     [string[]]$Apps,          # limit to these app ids, e.g. -Apps revit,blender
     [string[]]$Agents,        # limit to these agent ids, e.g. -Agents claude-code
     [switch]$All,             # install every pick per app (default: the best installable one)
@@ -41,7 +41,7 @@ $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Home_ = [Environment]::GetFolderPath("UserProfile")
-$StateDir = Join-Path $Home_ ".cad-skills"
+$StateDir = Join-Path $Home_ ".archiskills"
 $Manifest = Join-Path $StateDir "installed.json"
 
 # Same skip rules as tools/rank.py: change both together.
@@ -165,8 +165,8 @@ function Remove-Installed($entry) {
 }
 
 # ------------------------------------------------------------------ weekly check
-$TaskName = "cad-skills weekly update"
-$ScriptUrl = "https://raw.githubusercontent.com/ayoubmep/cad-skills/main/install.ps1"
+$TaskName = "ArchiSkills weekly update"
+$ScriptUrl = "https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.ps1"
 function Register-Weekly {
     $cmd = "& ([scriptblock]::Create((Invoke-RestMethod '$ScriptUrl' -UseBasicParsing))) -Update"
     $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument ("-NoProfile -ExecutionPolicy Bypass -Command `"" + $cmd + "`"")
@@ -186,8 +186,8 @@ if ($Schedule) { Register-Weekly; return }
 # ------------------------------------------------------------------ uninstall
 if ($Uninstall) {
     $items = @(Read-Manifest)
-    if (-not $items.Count) { Say "Nothing installed by cad-skills."; return }
-    Say "This removes $($items.Count) skill folders installed by cad-skills:" Yellow
+    if (-not $items.Count) { Say "Nothing installed by ArchiSkills."; return }
+    Say "This removes $($items.Count) skill folders installed by ArchiSkills:" Yellow
     $items | ForEach-Object { Say "  $($_.dest)" }
     if (-not $Yes -and -not $DryRun) {
         $ans = Read-Host "Remove them? [y/N]"
@@ -201,7 +201,7 @@ if ($Uninstall) {
 
 # ------------------------------------------------------------------ plan
 Say ""
-Say "cad-skills: the best free skills for your CAD and BIM apps" White
+Say "ArchiSkills: the best free skills for your CAD and BIM apps" White
 Say ""
 if ($Catalog -match "^https?://") {
     $cat = Invoke-RestMethod -Uri $Catalog -UseBasicParsing
@@ -264,7 +264,7 @@ if (-not $Yes -and -not $DryRun) {
 # ------------------------------------------------------------------ install
 $old = @(Read-Manifest)
 $new = New-Object System.Collections.ArrayList
-$work = Join-Path ([IO.Path]::GetTempPath()) ("cad-skills-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+$work = Join-Path ([IO.Path]::GetTempPath()) ("archiskills-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 $failed = 0
 try {
@@ -296,7 +296,7 @@ try {
                     $dest = Join-Path $dir $s.name
                     $mine = $old | Where-Object { $_.dest -eq $dest }
                     if ((Test-Path -LiteralPath $dest) -and -not $mine) {
-                        Say "  $($s.name) -> $($ag.name): a folder with this name already exists and was not installed by cad-skills; left alone" DarkYellow
+                        Say "  $($s.name) -> $($ag.name): a folder with this name already exists and was not installed by ArchiSkills; left alone" DarkYellow
                         continue
                     }
                     if ($DryRun) { Say "  would install $($s.name) -> $dest"; continue }

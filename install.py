@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cad-skills installer for macOS and Linux (Windows: install.ps1).
+"""ArchiSkills installer for macOS and Linux (Windows: install.ps1).
 
 Finds the CAD/BIM apps and AI agents on this computer, shows the skills from this
 week's catalogue, asks first, then installs each skill from its author's GitHub repo
@@ -20,13 +20,13 @@ import sys
 import tarfile
 import urllib.request
 
-CATALOG = "https://raw.githubusercontent.com/ayoubmep/cad-skills/main/catalog.json"
+CATALOG = "https://raw.githubusercontent.com/ayoubmep/archiskills/main/catalog.json"
 HOME = os.path.expanduser("~")
-STATE = os.path.join(HOME, ".cad-skills")
+STATE = os.path.join(HOME, ".archiskills")
 MANIFEST = os.path.join(STATE, "installed.json")
 SKIP_PARTS = {".git", "__pycache__", "__pypackages__"}   # same rules as tools/rank.py
 SKIP_FILES = {"metadata.json"}
-UA = {"User-Agent": "cad-skills-installer"}
+UA = {"User-Agent": "archiskills-installer"}
 
 MAC = sys.platform == "darwin"
 SUPPORT = os.path.join(HOME, "Library", "Application Support") if MAC else os.path.join(HOME, ".config")
@@ -120,7 +120,7 @@ def main():
     old = read_manifest()
     if args.uninstall:
         if not old:
-            return say("Nothing installed by cad-skills.")
+            return say("Nothing installed by ArchiSkills.")
         for e in old:
             say("  " + e["dest"])
         if ask("Remove these %d folders? [y/N] " % len(old), False, args):
@@ -131,7 +131,7 @@ def main():
         return
 
     cat = json.loads(fetch(args.catalog) if re.match(r"https?://", args.catalog) else open(args.catalog, "rb").read())
-    say("\ncad-skills: the best free skills for your CAD and BIM apps")
+    say("\nArchiSkills: the best free skills for your CAD and BIM apps")
     say("Catalogue of %s, ranked from GitHub (stars, recent stars, updates, issues).\n" % cat["generated"])
     only = set(args.apps.split(",")) if args.apps else None
     plan = []
@@ -190,7 +190,7 @@ def main():
                 for d in a[3]:
                     dest = os.path.join(d, s["name"])
                     if os.path.exists(dest) and dest not in mine:
-                        say("  %s -> %s: a folder with this name exists and was not installed by cad-skills; left alone" % (s["name"], a[1]))
+                        say("  %s -> %s: a folder with this name exists and was not installed by ArchiSkills; left alone" % (s["name"], a[1]))
                         continue
                     if args.dry_run:
                         continue
