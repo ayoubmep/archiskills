@@ -100,7 +100,11 @@ def write_manifest(items, dry):
 def ask(q, default_yes, args):
     if args.yes or args.dry_run:
         return True
-    a = input(q).strip().lower()
+    try:
+        a = input(q).strip().lower()
+    except EOFError:  # no terminal (an agent's shell): never assume a yes
+        print("\nNo terminal to answer from. Run again with --yes to go ahead, or --list to only look.")
+        return False
     return (a == "" and default_yes) or a in ("y", "yes", "o", "oui")
 
 

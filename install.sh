@@ -10,4 +10,12 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 curl -fsSL https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.py -o "$tmp/install.py"
-python3 "$tmp/install.py" "$@" </dev/tty
+# Answer the questions from the terminal when there is one. An agent's shell (Claude Code,
+# Codex...) has none: there, run with --list first, then --yes, so nothing is asked.
+if [ -t 0 ]; then
+  python3 "$tmp/install.py" "$@"
+elif (: </dev/tty) 2>/dev/null; then
+  python3 "$tmp/install.py" "$@" </dev/tty
+else
+  python3 "$tmp/install.py" "$@" </dev/null
+fi

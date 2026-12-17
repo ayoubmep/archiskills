@@ -16,6 +16,18 @@ irm https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.sh | sh
 ```
 
+**Or ask your AI agent.** Paste this into Claude Code (terminal, desktop app or IDE), Codex or any agent that can run commands:
+
+```text
+Install ArchiSkills for me (https://github.com/ayoubmep/archiskills).
+First run it in list mode and show me which apps, agents and skills it found:
+- Windows (PowerShell): & ([scriptblock]::Create((irm https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.ps1))) -List
+- macOS / Linux: curl -fsSL https://raw.githubusercontent.com/ayoubmep/archiskills/main/install.sh | sh -s -- --list
+When I say yes, run the same command with -Yes (Windows) or --yes (macOS / Linux) instead of the list option.
+```
+
+The agent shows you the list and installs only after your yes. Restart the agent afterwards so it loads the new skills. On Windows, if you use the Claude desktop app and also want skills for other agents such as Cherry Studio, run the command from a normal PowerShell window: the app may keep files it writes under AppData to itself.
+
 ## What it does
 
 1. **Finds your apps.** It looks for the 28 apps [OmniBridge](https://github.com/ayoubmep/omnibridge-mcp) connects to: Revit, AutoCAD, Archicad, Blender, Rhino, SketchUp, SOLIDWORKS, 3ds Max, FreeCAD, Tekla and more.
